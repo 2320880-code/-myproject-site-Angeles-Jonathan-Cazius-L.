@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Jonathan Angeles | Criminology Portfolio</title>
+    <link rel="icon" href="./assets/sea.jpg" type="image/png">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    >
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        @font-face {
+            font-family: 'Y2K';
+            src: url('./assets/y2k.TTF') format('truetype');
+        }
+        @font-face {
+            font-family: 'AERO';
+            src: url('./assets/AERO.ttf') format('truetype');
+        }
+        @font-face {
+            font-family: 'ALIENSANDCOWS';
+            src: url('./assets/sanserif.ttf') format('truetype');
+        }
+
+        :root {
+            color-scheme: dark;
+            --bg-color: #05070d;
+            --panel: rgba(8, 16, 30, 0.78);
+            --panel-strong: rgba(6, 10, 20, 0.92);
+            --text: #f4f7ff;
+            --muted: #9ca7c4;
+            --accent: #00d4ff;
+            --accent-alt: #f0c64f;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: 'ALIENSANDCOWS', sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.14), transparent 18%),
+                        radial-gradient(circle at bottom right, rgba(240, 198, 79, 0.08), transparent 20%),
+                        linear-gradient(180deg, rgba(2, 6, 14, 0.70), rgba(0, 0, 0, 0.85)),
+                        url('./assets/sea.jpg') center/cover no-repeat fixed;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.04), transparent 40%);
+            pointer-events: none;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: rgba(4, 10, 22, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar-brand {
+            font-family: 'Y2K', sans-serif;
+            letter-spacing: 0.18rem;
+            color: var(--text) !important;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .nav-link {
+            font-family: 'AERO', sans-serif;
+            color: #c9d4ff !important;
+            letter-spacing: 0.08rem;
+            transition: color 0.25s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .hero {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.25rem;
+        }
+
+        .glass-card {
+            position: relative;
+            width: min(1080px, 100%);
+            background: rgba(8, 14, 28, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(24px);
+            padding: 2.5rem;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 40%);
+            pointer-events: none;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.12), transparent 25%),
+                        radial-gradient(circle at bottom left, rgba(240, 198, 79, 0.08), transparent 18%);
+            pointer-events: none;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.85fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .hero-head {
+            margin-bottom: 1.75rem;
+        }
+
+        .profile-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.78rem;
+            letter-spacing: 0.18rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+            white-space: nowrap;
+        }
+
+        h1 {
+            font-family: 'Y2K', sans-serif;
+            font-size: clamp(3rem, 5vw, 4.75rem);
+            line-height: 0.95;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #dde4ff;
+            font-size: 1.1rem;
+            margin-top: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .intro-copy {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 1.4rem;
+        }
+
+        .panel-label {
+            font-size: 0.82rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .intro-panel,
+        .contact-panel {
+            position: relative;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .intro-panel h2,
+        .contact-panel h2 {
+            font-family: 'Y2K', sans-serif;
+            font-size: 2rem;
+            margin: 0;
+            color: #f7f9ff;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 1rem 1.15rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #eef2ff;
+        }
+
+        .badge i {
+            width: 2.2rem;
+            height: 2.2rem;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 212, 255, 0.18);
+            border-radius: 16px;
+            color: var(--accent);
+            font-size: 1.15rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1rem;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-item i {
+            width: 2.2rem;
+            height: 2.2rem;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 212, 255, 0.16);
+            border-radius: 14px;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .contact-item div {
+            display: grid;
+            gap: 0.2rem;
+        }
+
+        .contact-item strong {
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .contact-item span,
+        .contact-item a {
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .social-row {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f7f8ff;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .social-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .social-pill i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .glass-footer {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .glass-footer p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .btn-neon {
+            padding: 0.95rem 1.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 32px rgba(0, 212, 255, 0.18);
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 600;
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 212, 255, 0.18);
+            box-shadow: 0 0 56px rgba(0, 212, 255, 0.3);
+        }
+
+        footer {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.52);
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 992px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .glass-card {
+                padding: 1.75rem;
+            }
+            h1 {
+                font-size: 3rem;
+            }
+            .badge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4 px-md-5">
+            <a class="navbar-brand" href="index.html">JONATHAN ANGELES</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="glass-card">
+                <div class="hero-head">
+                    <span class="profile-tag">Futuristic Criminology Portfolio</span>
+                    <h1>Jonathan Angeles</h1>
+                    <p class="subtitle">Criminology student at University of Batangas, Lipa City Campus</p>
+                </div>
+                <div class="card-grid">
+                    <div class="intro-panel">
+                        <div class="panel-label">About Me</div>
+                        <h2>Strategic. Analytical. Cinematic.</h2>
+                        <p class="intro-copy">I combine criminology research with a modern cyberpunk visual identity. Skilled in forensic science, crime prevention, academic investigation, and storytelling with tactical precision.</p>
+                        <div class="badge-grid">
+                            <div class="badge"><i class="bi bi-search"></i><span>Forensic Analysis</span></div>
+                            <div class="badge"><i class="bi bi-shield-lock-fill"></i><span>Crime Prevention</span></div>
+                            <div class="badge"><i class="bi bi-journal-text"></i><span>Academic Research</span></div>
+                            <div class="badge"><i class="bi bi-people-fill"></i><span>Team Leadership</span></div>
+                        </div>
+                    </div>
+
+                    <aside class="contact-panel">
+                        <div class="panel-label">Contact Details</div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <a href="mailto:2320880@ub.edu.ph">2320880@ub.edu.ph</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <a href="tel:+639121234567">+63 912 345 6789</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-building"></i>
+                            <div>
+                                <strong>Campus</strong>
+                                <span>University of Batangas, Lipa City Campus</span>
+                            </div>
+                        </div>
+                        <div class="panel-label">Social Media</div>
+                        <a href="https://www.instagram.com/iamathannn/" class="social-pill"><i class="bi bi-instagram"></i>Instagram</a>
+                        <a href="https://www.facebook.com/share/18fSNJ65ye/" class="social-pill"><i class="bi bi-facebook"></i>Facebook</a>
+                    </aside>
+                </div>
+                <div class="glass-footer">
+                    <p>Preserving the full cinematic background photo in a modern glassmorphism frame.</p>
+                    <a href="about.html" class="btn-neon">View My Story</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Jonathan Angeles · Dark mode portfolio design
+    </footer>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"
+    ></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"
+    ></script>
+    <script src="animation-support.js"></script>
+</body>
+</html>

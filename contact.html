@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Contact | Jonathan Angeles</title>
+    <link rel="icon" href="./assets/sea.jpg" type="image/png">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    >
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        @font-face {
+            font-family: 'Y2K';
+            src: url('./assets/y2k.TTF') format('truetype');
+        }
+        @font-face {
+            font-family: 'AERO';
+            src: url('./assets/AERO.ttf') format('truetype');
+        }
+        @font-face {
+            font-family: 'ALIENSANDCOWS';
+            src: url('./assets/sanserif.ttf') format('truetype');
+        }
+
+        :root {
+            --bg: #05070d;
+            --panel: rgba(10, 16, 28, 0.84);
+            --text: #edf2ff;
+            --muted: #9eaac2;
+            --accent: #00d4ff;
+            --accent-alt: #f0c64f;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: 'ALIENSANDCOWS', sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(0, 212, 255, 0.12), transparent 18%),
+                        radial-gradient(circle at bottom right, rgba(240, 198, 79, 0.08), transparent 20%),
+                        linear-gradient(180deg, rgba(0, 0, 0, 0.70), rgba(8, 12, 24, 0.85)),
+                        url('./assets/matalino.jpg') center/cover no-repeat fixed;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.03), transparent 40%);
+            pointer-events: none;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: rgba(4, 10, 22, 0.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar-brand {
+            font-family: 'Y2K', sans-serif;
+            letter-spacing: 0.18rem;
+            color: var(--text) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #c9d4ff !important;
+            letter-spacing: 0.08rem;
+            transition: color 0.25s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        main {
+            flex: 1;
+            padding: 3rem 1rem 2.5rem;
+        }
+
+        .hero {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 1.8rem;
+        }
+
+        .hero-left,
+        .hero-right {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .glass-panel {
+            background: rgba(10, 16, 28, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 32px 96px rgba(0, 0, 0, 0.32);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 45%);
+            pointer-events: none;
+        }
+
+        .glass-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-head {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-head h1 {
+            font-family: 'Y2K', sans-serif;
+            font-size: clamp(2.6rem, 5vw, 4rem);
+            margin: 0;
+        }
+
+        .page-head p {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .panel-label {
+            font-size: 0.82rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: 'Y2K', sans-serif;
+            font-size: 2.6rem;
+            margin: 0;
+            line-height: 1.05;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            margin-top: 0.85rem;
+        }
+
+        .hero-copy {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.15rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-item i {
+            width: 2.2rem;
+            height: 2.2rem;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 212, 255, 0.16);
+            border-radius: 14px;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .contact-item div {
+            display: grid;
+            gap: 0.2rem;
+        }
+
+        .contact-item strong {
+            color: #fff;
+            font-size: 0.98rem;
+        }
+
+        .contact-item span,
+        .contact-item a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .social-link {
+            flex: 1 1 calc(50% - 0.5rem);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .social-link i {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        .highlight {
+            color: var(--accent-alt);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: rgba(255, 255, 255, 0.55);
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .social-row {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .glass-panel {
+                padding: 1.6rem;
+            }
+            .social-link {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4 px-md-5">
+            <a class="navbar-brand" href="index.html">Jonathan Angeles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-head">
+        <h1>Contact & Connect</h1>
+        <p>Reach out for academic collaborations, criminology research, or student project opportunities with a modern cyberpunk edge.</p>
+    </header>
+
+    <main>
+        <div class="hero">
+            <section class="glass-panel hero-left">
+                <div class="panel-label">Get in Touch</div>
+                <h2 class="hero-title">Let's build something tactical.</h2>
+                <p class="hero-copy">I am available for mentoring, case studies, campus research, and creative student collaborations. Drop a message and let's connect through a modern, secure conversation channel.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <a href="mailto:2320880@ub.edu.ph">2320880@ub.edu.ph</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <a href="tel:+639121234567">+63 912 345 6789</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-building"></i>
+                        <div>
+                            <strong>Campus</strong>
+                            <span>University of Batangas, Lipa City Campus</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="glass-panel hero-right contact-card">
+                <div class="panel-label">Social & Links</div>
+                <div class="social-row">
+                    <a href="https://www.instagram.com/iamathannn/" class="social-link"><i class="bi bi-instagram"></i>Instagram</a>
+                    <a href="https://www.facebook.com/share/18fSNJ65ye/" class="social-link"><i class="bi bi-facebook"></i>Facebook</a>
+                </div>
+                <div class="contact-item">
+                    <i class="bi bi-person-badge-fill"></i>
+                    <div>
+                        <strong>Profile</strong>
+                        <span>Criminology student with interests in forensic science, crime prevention, and justice system research.</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="bi bi-lightning-fill"></i>
+                    <div>
+                        <strong>Vibe</strong>
+                        <span>Modern, polished contact presentation with glassmorphism detail.</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Jonathan Angeles · Modern criminology portfolio
+    </footer>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"
+    ></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"
+    ></script>
+    <script src="animation-support.js"></script>
+</body>
+</html>
